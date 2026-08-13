@@ -1,0 +1,114 @@
+:root {
+  --bg: #fdf1e7;
+  --ink: #3a2e28;
+  --muted: #8d7466;
+  --accent: #3a7d5d;
+  --card: #fff8f1;
+  --line: #ecd9c6;
+  --label: #b08968;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0 0 12px; }
+h2 { font-size: 30px; margin-bottom: 24px; }
+section { padding: 56px 0; }
+
+/* Шапка */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(253, 241, 231, 0.93);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: 960px; margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 18px;
+}
+.brand { font-weight: 700; color: var(--ink); text-decoration: none; }
+.site-nav { display: flex; gap: 16px; margin-right: auto; }
+.site-nav a, .lang { color: var(--muted); text-decoration: none; }
+.site-nav a:hover, .lang:hover { color: var(--accent); }
+
+/* Кнопки */
+.btn {
+  display: inline-block; background: var(--accent); color: #fff;
+  padding: 12px 26px; border-radius: 26px; text-decoration: none;
+  font-weight: 600;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn-small { padding: 8px 18px; font-size: 14px; }
+
+/* Hero */
+.hero { text-align: center; padding: 90px 0 70px; }
+.hero .kicker {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--label);
+}
+.hero h1 { font-size: 42px; margin: 14px 0 12px; }
+.hero .lead { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+.hero .note { display: block; margin-top: 12px; color: var(--muted); font-size: 14px; }
+
+/* Пакеты услуг */
+.package-group { margin-bottom: 36px; }
+.packages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.package {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px; display: flex; flex-direction: column;
+}
+.package h4 { font-size: 19px; }
+.package ul { margin: 0 0 14px; padding-left: 18px; color: var(--muted); }
+.package .meta { color: var(--label); font-size: 14px; margin-bottom: 6px; }
+.package .price { margin-top: auto; font-size: 22px; font-weight: 700; color: var(--accent); }
+
+/* Преимущества */
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.feature {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 22px;
+}
+.feature p { margin: 0; color: var(--muted); }
+
+/* Процесс */
+.steps { counter-reset: step; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.steps li {
+  counter-increment: step; background: var(--card); border: 1px solid var(--line);
+  border-radius: 14px; padding: 18px 22px 18px 64px; position: relative;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 18px; top: 16px;
+  width: 30px; height: 30px; border-radius: 50%; background: var(--accent);
+  color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+
+/* Работы */
+.works { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.work-placeholder {
+  border: 2px dashed var(--line); border-radius: 14px; min-height: 160px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--label); text-align: center; padding: 20px; font-size: 15px;
+}
+
+/* Финальный призыв */
+.cta { text-align: center; background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cta p { color: var(--muted); max-width: 520px; margin: 0 auto 24px; }
+
+/* Футер */
+.site-footer { padding: 28px 0; text-align: center; color: var(--muted); font-size: 14px; }
+.site-footer a { color: var(--muted); }
+
+/* Мобильная версия */
+@media (max-width: 760px) {
+  .site-nav { display: none; }
+  .hero h1 { font-size: 30px; }
+  h2 { font-size: 24px; }
+  .packages, .features, .works { grid-template-columns: 1fr; }
+}
